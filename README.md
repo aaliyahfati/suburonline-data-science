@@ -27,6 +27,7 @@ suburonline-data-science/
 │   └── processed/    # tabel bersih untuk dipakai tim
 ├── notebooks/
 │   └── 01_data_wrangling.ipynb
+│   └── 02_eda.ipynb
 ├── requirements.txt
 └── README.md
 ```
@@ -40,6 +41,7 @@ suburonline-data-science/
    ```
 3. Buka `notebooks/01_data_wrangling.ipynb`, pilih **Restart kernel**, lalu **Run all**.
 4. Hasil tersimpan di `data/interim/` dan `data/processed/`. Notebook membuat kedua folder itu bila belum ada.
+5. Setelah itu jalankan `notebooks/02_eda.ipynb` dengan cara yang sama. Notebook ini membaca tabel di `data/processed/` dan menyimpan `reorder_settings.csv`.
 
 Notebook diuji dengan pandas 2.2.3 dan 3.0.5.
 
@@ -76,6 +78,7 @@ Notebook diuji dengan pandas 2.2.3 dan 3.0.5.
 | `laporan_ditolak` | Baris yang ditolak beserta berkas, baris, dan alasannya |
 | `duplikat_per_berkas` | Jumlah duplikat yang dibuang per berkas |
 | `data_status` | Batas data lengkap per kanal (`data_complete_until`) |
+| `reorder_settings` | Aturan stok per SKU dari `02_eda`: rata-rata penjualan harian 90 hari, lead time, stok pengaman, titik pesan ulang, dan batas memecah |
 
 Catatan untuk pemakai data:
 
@@ -93,9 +96,8 @@ Catatan untuk pemakai data:
 
 ## Rencana Selanjutnya
 
-- `02_eda`: eksplorasi penjualan per kanal, kategori, dan musim.
 - `03_modeling`: peramalan penjualan bulanan per SKU dengan Random Forest Regressor, dibandingkan dengan baseline rata-rata bergerak 3 bulan.
-- `04_evaluation`: evaluasi dengan pembagian data berdasarkan waktu dan metrik WAPE.
+- `04_evaluation`: perbandingan Random Forest, N-HiTS, dan baseline rata-rata bergerak 3 bulan pada data uji Mei sampai Oktober 2026, dengan metrik WAPE, MAE, dan RMSE.
 
 ## Tim
 
