@@ -1,0 +1,19 @@
+sku,nama,supplier_utama,lead_time_hari,lead_time_asumsi,permintaan_harian,kebutuhan,stok_31okt,jumlah_pesan,satuan,jumlah_karung,catatan
+FRTPHS50KG,Fertiphos Pak Tani (karung 50 kg),SUP-01,3.0,False,1.42,96.7,50.0,50.0,kg,1.0,
+KNOPTH1,PN Pak Tani (KNO3 putih kristal),SUP-02,5.0,False,0.5,19.6,2.0,20.0,unit,,
+MEKARMAP1,MekarMAP,SUP-02,5.0,False,0.66,25.2,-5.0,30.0,unit,,"stok sistem negatif, cek stok fisik dulu"
+EM4C,EM4 Peternakan,SUP-03,4.0,False,0.21,9.1,-5.0,10.0,unit,,"stok sistem negatif, cek stok fisik dulu"
+EM4K,EM4 Pertanian,SUP-03,4.0,False,0.62,23.2,1.0,30.0,unit,,
+POCMF1L,POC Mitra Flora,SUP-03,4.0,False,0.05,3.7,2.0,10.0,unit,,
+FSTN100,Fostin 610 EC,SUP-04,3.0,False,0.51,18.9,3.0,20.0,unit,,
+RGNTB,Regent 50 EC,SUP-04,3.0,False,0.98,34.4,2.0,40.0,unit,,
+SAPPORO100,Sapporo 52 EC,SUP-04,3.0,False,1.86,63.4,-5.0,70.0,unit,,"stok sistem negatif, cek stok fisik dulu"
+BROADPLUS40,BroadPlus 77 WP,SUP-06,5.0,False,0.37,15.1,1.0,20.0,unit,,
+BRVXN,Bravoxone 276 SL,SUP-06,5.0,False,0.45,17.6,3.0,20.0,unit,,
+RDPK,Roundup 486 SL,SUP-06,5.0,False,0.24,10.4,-4.0,20.0,unit,,"stok sistem negatif, cek stok fisik dulu"
+VLGR400,Vulgar 865 SL,SUP-06,5.0,False,0.78,29.4,4.0,30.0,unit,,
+JSP500,Jetspray,SUP-07,7.0,False,0.12,6.5,1.0,10.0,unit,,
+PLYBG15,Polybag Tanaman 15x15,SUP-07,7.0,False,0.39,16.5,4.0,20.0,unit,,
+PLYBG20,Polybag Tanaman 20x20,SUP-07,7.0,False,0.16,7.8,-2.0,10.0,unit,,"stok sistem negatif, cek stok fisik dulu"
+PLYBG35,Polybag Tanaman 35x35,SUP-07,7.0,False,0.99,38.8,1.0,40.0,unit,,
+YOUSTICK500,You Stick,SUP-07,7.0,False,0.19,8.9,3.0,10.0,unit,,
