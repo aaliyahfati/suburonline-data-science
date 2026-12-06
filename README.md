@@ -25,12 +25,18 @@ suburonline-data-science/
 │   ├── raw/          # data mentah, tidak diubah
 │   ├── interim/      # hasil antara (dibuat ulang oleh notebook, tidak di-commit)
 │   └── processed/    # tabel bersih untuk dipakai tim
+├── models/           # model Random Forest yang sudah dilatih
 ├── notebooks/
-│   └── 01_data_wrangling.ipynb
-│   └── 02_eda.ipynb
+│   ├── 01_data_wrangling.ipynb
+│   ├── 02_eda.ipynb
+│   ├── 03_modeling.ipynb
+│   └── 04_evaluation.ipynb
+├── DATA_DICTIONARY.md # penjelasan setiap tabel dan kolom di data/processed
 ├── requirements.txt
 └── README.md
 ```
+
+Penjelasan lengkap setiap kolom di `data/processed/` ada di [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md).
 
 ## Cara Menjalankan
 
@@ -42,8 +48,7 @@ suburonline-data-science/
 3. Buka `notebooks/01_data_wrangling.ipynb`, pilih **Restart kernel**, lalu **Run all**.
 4. Hasil tersimpan di `data/interim/` dan `data/processed/`. Notebook membuat kedua folder itu bila belum ada.
 5. Setelah itu jalankan `notebooks/02_eda.ipynb` dengan cara yang sama. Notebook ini membaca tabel di `data/processed/` dan menyimpan `reorder_settings.csv`.
-
-Notebook diuji dengan pandas 2.2.3 dan 3.0.5.
+6. Jalankan `notebooks/03_modeling.ipynb`, lalu `notebooks/04_evaluation.ipynb`. Notebook 04 membaca hasil prediksi yang disimpan notebook 03 di `data/interim/`, jadi urutannya tidak boleh dibalik.
 
 ## Isi Notebook
 
@@ -79,6 +84,9 @@ Notebook diuji dengan pandas 2.2.3 dan 3.0.5.
 | `duplikat_per_berkas` | Jumlah duplikat yang dibuang per berkas |
 | `data_status` | Batas data lengkap per kanal (`data_complete_until`) |
 | `reorder_settings` | Aturan stok per SKU dari `02_eda`: rata-rata penjualan harian 90 hari, lead time, stok pengaman, titik pesan ulang, dan batas memecah |
+| `model_runs` | Satu baris per model yang dinilai di data uji (WAPE, MAE, RMSE) dan penanda model aktif, dari `04_evaluation` |
+| `forecasts` | Prediksi unit terjual per SKU untuk Nov 2026 sampai Jan 2027 beserta rentangnya, dari `04_evaluation` |
+| `rencana_pesanan` | Jumlah pesanan per SKU yang perlu dipesan ulang per 31 Okt 2026, dari `04_evaluation` |
 
 Catatan untuk pemakai data:
 
@@ -94,10 +102,10 @@ Catatan untuk pemakai data:
 - Beberapa SKU masih bernilai stok negatif sesudah penyesuaian opname, karena barang keluar setelah opname terakhir lebih banyak daripada yang tercatat masuk. Hal ini dianalisis di tahap EDA, bukan diperbaiki di tahap wrangling.
 - Rekap offline tidak mencatat kejadian di luar nota (misalnya barang hilang), sehingga selalu ada selisih kecil antara stok sistem dan stok fisik.
 
-## Rencana Selanjutnya
+## Modeling dan Evaluasi
 
-- `03_modeling`: peramalan penjualan bulanan per SKU dengan Random Forest Regressor, dibandingkan dengan baseline rata-rata bergerak 3 bulan.
-- `04_evaluation`: perbandingan Random Forest, N-HiTS, dan baseline rata-rata bergerak 3 bulan pada data uji Mei sampai Oktober 2026, dengan metrik WAPE, MAE, dan RMSE.
+- `03_modeling`: menyusun tabel penjualan bulanan per SKU (semua kanal digabung), membuat fitur dari titik asal, memilih pengaturan Random Forest Regressor dengan time series cross validation, lalu membuat prediksi data uji dan prediksi Nov 2026 sampai Jan 2027.
+- `04_evaluation`: membandingkan Random Forest dan baseline rata-rata 3 bulan (serta N-HiTS bila berkas prediksinya tersedia di `data/interim/prediksi_uji_nhits.csv`) pada data uji Mei sampai Oktober 2026 dengan WAPE, MAE, dan RMSE, lalu menyusun `forecasts` dan `rencana_pesanan`.
 
 ## Tim
 
