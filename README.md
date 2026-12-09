@@ -41,7 +41,7 @@ Penjelasan lengkap setiap kolom di `data/processed/` ada di [`DATA_DICTIONARY.md
 
 ## Cara Menjalankan
 
-1. Python 3.12 (versi yang dipakai saat notebook dijalankan).
+1. Pasang python 3.12 (versi yang dipakai saat notebook dijalankan).
 2. Pasang pustaka:
    ```
    pip install -r requirements.txt
@@ -117,8 +117,8 @@ Pemesanan ulang di toko ini dilakukan saat stok menipis, dengan lead time suppli
 |---|---|---|
 | Model terpilih | XGBoost | CatBoost |
 | WAPE data uji Agu–Okt 2026 | 0,259 (baseline 0,269) | 0,258 (baseline 0,269) |
-| Bias data uji | −7,4% (terlalu rendah) | +2,5% |
-| Prediksi Nov 2026 | 3.585 unit | 4.281 unit |
+| Bias data uji | −6,7% (terlalu rendah) | +2,5% |
+| Prediksi Nov 2026 | 3.587 unit | 4.281 unit |
 | Rencana pesanan | 18 SKU, 350 unit di luar karung induk | 18 SKU, 400 unit di luar karung induk |
 
 ## Dashboard TakarTani

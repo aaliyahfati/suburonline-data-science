@@ -280,8 +280,8 @@ Hasil `03_modeling_evaluation` (Q7). Prediksi satu bulan ke depan dari model akt
 | `kanal` | teks | Selalu kosong: prediksi untuk total semua kanal | |
 | `periode` | tanggal | Tanggal 1 bulan yang diprediksi | `2026-11-01` |
 | `granularitas` | teks | Selalu `bulanan` | `bulanan` |
-| `qty_prediksi` | angka | Perkiraan unit terjual pada bulan itu | `30.48` |
-| `qty_bawah`, `qty_atas` | angka | Rentang perkiraan dari sebaran kesalahan di data uji (sekitar 80% penjualan aktual masuk rentang) | `21.58`, `46.76` |
+| `qty_prediksi` | angka | Perkiraan unit terjual pada bulan itu | `30.01` |
+| `qty_bawah`, `qty_atas` | angka | Rentang perkiraan dari sebaran kesalahan di data uji (sekitar 80% penjualan aktual masuk rentang) | `21.53`, `45.46` |
 
 Satu baris per SKU dijual. SKU ANTILA500, ISADORA400, dan PAKETAG belum pernah terjual, jadi diberi 0 dengan rentang 0 dan perlu dibaca sebagai "data tidak cukup".
 
@@ -294,9 +294,9 @@ Hasil `03_modeling_evaluation` (Q9). Satu baris per model yang dinilai: baseline
 | `nama_model` | teks | Nama model | `XGBoost` |
 | `train_mulai`, `train_selesai` | tanggal | Rentang data latih model yang dipakai untuk prediksi | `2023-11-01`, `2026-10-31` |
 | `test_mulai`, `test_selesai` | tanggal | Rentang data uji; setiap bulan diprediksi dari data sampai bulan sebelumnya | `2026-08-01`, `2026-10-31` |
-| `wape` | angka | Weighted Absolute Percentage Error di data uji (metrik utama, makin kecil makin baik) | `0.2591` |
-| `mae` | angka | Rata-rata selisih mutlak dalam unit | `5.1787` |
-| `rmse` | angka | Akar rata-rata kuadrat selisih dalam unit | `10.4074` |
+| `wape` | angka | Weighted Absolute Percentage Error di data uji (metrik utama, makin kecil makin baik) | `0.2587` |
+| `mae` | angka | Rata-rata selisih mutlak dalam unit | `5.1700` |
+| `rmse` | angka | Akar rata-rata kuadrat selisih dalam unit | `10.3467` |
 | `aktif` | boolean | `True` untuk model yang dipakai di `forecasts` | `True` |
 
 ### `rencana_pesanan`
@@ -307,8 +307,8 @@ Hasil `03_modeling_evaluation` (Q8). Satu baris per SKU yang perlu dipesan ulang
 | `sku`, `nama` | teks | Identitas SKU | `FRTPHS50KG` |
 | `supplier_utama` | teks | Supplier tujuan pesanan | `SUP-01` |
 | `lead_time_hari`, `lead_time_asumsi` | angka, boolean | Sama dengan di `reorder_settings` | `3`, `False` |
-| `permintaan_harian` | angka | Prediksi Nov 2026 ÷ 30, termasuk pemakaian untuk paket dan pemecahan | `1.24` |
-| `kebutuhan` | angka | Permintaan harian × (lead time + 30) + stok pengaman | `90.9` |
+| `permintaan_harian` | angka | Prediksi Nov 2026 ÷ 30, termasuk pemakaian untuk paket dan pemecahan | `1.22` |
+| `kebutuhan` | angka | Permintaan harian × (lead time + 30) + stok pengaman | `90.1` |
 | `stok_31okt` | angka | Stok sistem per 31 Okt 2026 | `50` |
 | `jumlah_pesan` | angka | Kekurangan, dibulatkan ke atas ke kelipatan `isi_per_pembelian` | `50` |
 | `satuan` | teks | `unit` atau `kg` | `kg` |
