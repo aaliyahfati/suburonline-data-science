@@ -1,0 +1,5 @@
+run_id,nama_model,train_mulai,train_selesai,test_mulai,test_selesai,wape,mae,rmse,aktif
+RF-CV-202610,Random Forest,2023-11-01,2026-10-31,2026-08-01,2026-10-31,0.248,4.9555,9.2366,False
+CAT-CV-202610,CatBoost,2023-11-01,2026-10-31,2026-08-01,2026-10-31,0.2577,5.1494,10.585,True
+XGB-CV-202610,XGBoost,2023-11-01,2026-10-31,2026-08-01,2026-10-31,0.2581,5.1569,10.6203,False
+BASELINE-CV-202610,Baseline rata-rata 3 bulan,2023-11-01,2026-10-31,2026-08-01,2026-10-31,0.2695,5.3856,10.4094,False

@@ -1,0 +1,191 @@
+sku,nama,kategori,is_sellable,is_bundle,sku_induk,faktor_ke_induk,hpp
+AGT,Pupuk Amazing Grow Pertumbuhan,Nutrisi dan ZPT,True,False,,,9000.0
+AGB,Pupuk Amazing Grow Pembuahan,Nutrisi dan ZPT,True,False,,,9000.0
+AGL,Amazing Grow Booster Kelengkeng,Nutrisi dan ZPT,True,False,,,17500.0
+STARLON100,Starlon 665 EC,Insektisida,True,False,,,30000.0
+ANWAVIN100,Anwavin 500 EC,Insektisida,True,False,,,19500.0
+CPRCD100,Cuprocide 77 WP,Fungisida,True,False,,,17500.0
+GOBEST100,Gobest 250 SC,Herbisida,True,False,,,25000.0
+LINDOMIN400,Lindomin 865 SL,Herbisida,True,False,,,38500.0
+TMA400,TMA 6 865 SL,Herbisida,True,False,,,30000.0
+VLGR400,Vulgar 865 SL,Herbisida,True,False,,,31500.0
+HUMIGROW500,Humigrow,Nutrisi dan ZPT,True,False,,,41000.0
+DLMT,Kapur Dolomite,Pupuk,True,False,DLMT50KG,0.5,2250.0
+KYRS500,Kayaris,Herbisida,True,False,,,115000.0
+KLIMAX,Klimax 20 EC,Insektisida,True,False,,,42500.0
+KRESNABAT40,Kresnabat 50 WP,Fungisida,True,False,,,19000.0
+ATNK,Atonik 6.0 L,Nutrisi dan ZPT,True,False,,,15000.0
+KRSNCD,Kresnacid 250 EC,Insektisida,True,False,,,19000.0
+SDMTHRN,Sidamethrin 50 EC,Insektisida,True,False,,,12500.0
+JSP1L,Jetspray,Perlengkapan,True,False,,,8300.0
+MANOHARA1,Manohara,Pupuk,True,False,,,23000.0
+MST 2L,Misty Hand Sprayer,Perlengkapan,True,False,,,29000.0
+NPKTWN1,NPK Cap Tawon,Pupuk,True,False,,,20000.0
+SAPPORO100,Sapporo 52 EC,Insektisida,True,False,,,55000.0
+M21,M-21 Decomposer,Nutrisi dan ZPT,True,False,,,51000.0
+GMBR3L,Gembor Air,Perlengkapan,True,False,,,26000.0
+GEMPUR1,Gempur 480 SL,Herbisida,True,False,,,58500.0
+LIQ,B1 Liquinox,Nutrisi dan ZPT,True,False,,,11000.0
+ISADORA400,Isadora 75 SP,Insektisida,True,False,,,70000.0
+BIONIK100,Bionik 400 EC,Insektisida,True,False,,,18000.0
+ASIABORON1,Asia Boron,Pupuk,True,False,,,11250.0
+MEKARMAP1,MekarMAP,Pupuk,True,False,,,41500.0
+MGSULFATE,Magnesium Sulfat Pak Tani,Pupuk,True,False,,,14250.0
+PETROKUM100,"Petrokum 0,005 BB",Insektisida,True,False,,,5000.0
+SEETOP1L,See Top 525 SL,Herbisida,True,False,,,70000.0
+SIDAFOS1L,Sidafos 480 SL,Herbisida,True,False,,,57000.0
+WINDER100,Winder 100 EC,Insektisida,True,False,,,31000.0
+ALIKA50,Alika 247 ZC,Insektisida,True,False,,,34000.0
+SIDATAN400,Sidatan 410 SL,Insektisida,True,False,,,36000.0
+DEBESTTAN100,De Besttan 60 WP,Insektisida,True,False,,,51000.0
+BROADPLUS40,BroadPlus 77 WP,Herbisida,True,False,,,11500.0
+PREVATHON100,Prevathon 50 SC,Insektisida,True,False,,,64000.0
+EROSGOLD100,EROS GOLD 0.75/30 DF,Herbisida,True,False,,,18500.0
+ABACEL,Abacel 18 EC,Insektisida,True,False,,,25000.0
+SERENDY,Serendy 28 WP,Herbisida,True,False,,,26000.0
+CNG1,CN-G Kalsium Nitrat,Pupuk,True,False,,,20000.0
+MIPCINTA100,Mipcinta 50 WP,Insektisida,True,False,,,11500.0
+PLENUM25,Plenum 50 WG,Insektisida,True,False,,,35500.0
+FENITE100,Fenite 150 OD,Insektisida,True,False,,,92000.0
+FENITE50,Fenite 150 OD,Insektisida,True,False,,,49000.0
+SAMITE100,Samite 135 EC,Insektisida,True,False,,,28000.0
+DITHANE200,Dithane M-45 80 WP,Fungisida,True,False,,,34000.0
+SUMO80,Sumo 50 EC,Insektisida,True,False,,,19500.0
+KALINET500,Kalinet Kalium Cair,Pupuk,True,False,,,51000.0
+FILIA50,Filia 525 SE,Fungisida,True,False,,,28000.0
+PAKETAG,Paket AG Buah dan Tumbuh,Nutrisi dan ZPT,True,True,,,17500.0
+PAKETGDSL,Paket Gandasil B dan D,Nutrisi dan ZPT,True,True,,,24000.0
+PAKETTUMBUH250,Paket Pertumbuhan,Pupuk,True,True,,,19500.0
+PAKETBUAH250,Paket Pembuahan,Pupuk,True,True,,,24250.0
+PAKETGNRTF,Paket Generatif,Pupuk,True,True,,,114000.0
+MAXXFOSATE250,Maxxfosate 490 SL,Herbisida,True,False,,,20000.0
+SPONTANKING,Spontan King 400 SL,Insektisida,True,False,,,85000.0
+METAZEB1,Metazeb 80 WP,Fungisida,True,False,,,113000.0
+ALITA100,Alita 150 EC,Herbisida,True,False,,,37000.0
+GOSONGTOP250,Gosong Top 276 SL,Herbisida,True,False,,,17500.0
+GOSONGTOP500,Gosong Top 276 SL,Herbisida,True,False,,,30000.0
+FARMQUAT250,Farmquat 276 SL,Herbisida,True,False,,,16500.0
+AGCEL250,Agcel 500 SL,Nutrisi dan ZPT,True,False,,,40000.0
+EXPLORE80,Explore 250 EC,Fungisida,True,False,,,38000.0
+NPKAMONG5,NPK Among Tani,Pupuk,True,False,,,77500.0
+BRVTP1L,BravoTop 555 SL,Herbisida,True,False,,,53000.0
+AMINONANO,Amino Nano,Nutrisi dan ZPT,True,False,,,55000.0
+GLUBEST1L,Glubest 200 SL,Herbisida,True,False,,,65000.0
+KINGLON100,Kinglon 667 EC,Insektisida,True,False,,,26000.0
+INSTAMAX1L,Instamax 240 SL,Herbisida,True,False,,,76000.0
+NOXONE1L,Noxone 276 SL,Herbisida,True,False,,,46000.0
+EMKAPE1,Emkape Maxxi Agri,Pupuk,True,False,,,49000.0
+BESTAR1L,Bestar 200 SL,Herbisida,True,False,,,57500.0
+SUPEREL100,Superel 480 SL,Herbisida,True,False,,,17000.0
+RIOVIL100,Riovil 50 SC,Fungisida,True,False,,,20000.0
+PEGASUS80,Pegasus 500 SC,Insektisida,True,False,,,84000.0
+GATS,Gunting ATS,Perlengkapan,True,False,,,23000.0
+GKNG,Gunting Kuning,Perlengkapan,True,False,,,28000.0
+GRXB,Gramoxone 276 SL,Herbisida,True,False,,,63500.0
+GRXK,Gramoxone 276 SL,Herbisida,True,False,,,23000.0
+MANZATE500,Manzate 82 WP,Fungisida,True,False,,,54000.0
+ETREKKCL,E-Trek anti rayap,Insektisida,True,False,,,9000.0
+EM4K,EM4 Pertanian,Nutrisi dan ZPT,True,False,,,28500.0
+EM4C,EM4 Peternakan,Nutrisi dan ZPT,True,False,,,28500.0
+EM4P,EM4 Perikanan & Tambak,Nutrisi dan ZPT,True,False,,,28500.0
+EM4B,EM4 Limbah / Toilet,Nutrisi dan ZPT,True,False,,,28500.0
+NPKMGRW,NPK Mutiara GROWER,Pupuk,True,False,,,20250.0
+NPKM1,NPK Mutiara,Pupuk,True,False,,,20250.0
+NPKYRML,NPK YaraMila,Pupuk,True,False,,,17750.0
+NPKPT,NPK Pak Tani,Pupuk,True,False,,,20250.0
+ULTRDP,Ultradap Pak Tani,Pupuk,True,False,,,48250.0
+YOUSTICK500,You Stick,Perlengkapan,True,False,,,20500.0
+GRNSTIK,Green Stick,Perlengkapan,True,False,,,11000.0
+GRNTNK1,Green Tonik,Nutrisi dan ZPT,True,False,,,18000.0
+GDSLB,Gandasil B,Nutrisi dan ZPT,True,False,,,13000.0
+GDSLB500,Gandasil B,Nutrisi dan ZPT,True,False,,,50000.0
+GDSLD,Gandasil D,Nutrisi dan ZPT,True,False,,,11000.0
+GDSLD500,Gandasil D,Nutrisi dan ZPT,True,False,,,47000.0
+GIBGRO,Gibgro 10 SP,Nutrisi dan ZPT,True,False,,,4000.0
+GIBGROPN,Gibgro Panen 20 SP,Nutrisi dan ZPT,True,False,,,7000.0
+AMBTN500,Ambition,Nutrisi dan ZPT,True,False,,,87000.0
+AMSTRTOP50,Amistar Top 325 SC,Fungisida,True,False,,,56000.0
+ANTILA500,Antila 80 WP,Fungisida,True,False,,,37500.0
+ANTRCL,Antracol 70 WP,Fungisida,True,False,,,42500.0
+ANTRCL500,Antracol 70 WP,Fungisida,True,False,,,81000.0
+AVIDOR100,Avidor 25 WP,Insektisida,True,False,,,23000.0
+BBLSS,Bablass 490 SL,Herbisida,True,False,,,54000.0
+BLSTC,Balistic 50 SC,Insektisida,True,False,,,32500.0
+BIOCALSIUM1,Bio Calsium,Pupuk,True,False,,,12500.0
+CALSIUMSPR1,Calsium Super,Pupuk,True,False,,,15000.0
+BIOTEK,Biotek,Insektisida,True,False,,,17500.0
+BRVXN,Bravoxone 276 SL,Herbisida,True,False,,,45000.0
+BFS1L,Bufos 150 SL,Herbisida,True,False,,,52000.0
+CPH,Cepha 480 SL,Insektisida,True,False,,,28500.0
+CRC,Curacron 500 EC,Insektisida,True,False,,,31000.0
+DANGKE100,Dangke 40 WP,Insektisida,True,False,,,23500.0
+DCSK,Decis 25 EC,Insektisida,True,False,,,17000.0
+DCSB,Decis 25 EC,Insektisida,True,False,,,31000.0
+EMKAPE500,Emkape Maxxi Agri,Pupuk,True,False,EMKAPE1,0.5,24500.0
+EXTRAPCKG,extra kardus + bubblewrap,Perlengkapan,True,False,,,2000.0
+FSTC,Fastac 15 EC,Insektisida,True,False,,,16000.0
+FSTSCR500,Fastscore,Fungisida,True,False,,,76000.0
+FRTPHS1,Fertiphos Curah,Pupuk,True,False,FRTPHS50KG,1.0,4350.0
+FSTN100,Fostin 610 EC,Insektisida,True,False,,,19000.0
+FRD1,Furadan 3GR,Insektisida,True,False,,,21000.0
+FRD2,Furadan 3GR,Insektisida,True,False,,,37000.0
+JARINGSDG,Jaring Buah Sedang,Perlengkapan,True,False,,,3000.0
+JARINGBSR,Jaring Buah Besar,Perlengkapan,True,False,,,5000.0
+JSP500,Jetspray,Perlengkapan,True,False,,,7700.0
+KANITRAT500,Kanitrat Maxxi Agri,Pupuk,True,False,KANITRAT1,0.5,16750.0
+KANITRAT1,Kanitrat Maxxi Agri,Pupuk,True,False,,,34000.0
+KANON100,Kanon 400 EC,Insektisida,True,False,,,16000.0
+KRTBRN,Karate Plus Boroni,Pupuk,True,False,,,16750.0
+KCL,KCL Curah,Pupuk,True,False,KCL50KG,0.5,5750.0
+KINGTONIK1,King Tonik,Nutrisi dan ZPT,True,False,,,16000.0
+KNOMRH2,CPN Pak Tani (KNO3 merah),Pupuk,True,False,,,61000.0
+KNOPTH1,PN Pak Tani (KNO3 putih kristal),Pupuk,True,False,,,38000.0
+KNOPTH2,PN Pak Tani (KNO3 putih prill),Pupuk,True,False,,,75500.0
+KONUP,Konup 480 SL,Herbisida,True,False,,,42000.0
+KOVINPLUS,Kovin Plus 80P,Insektisida,True,False,,,2500.0
+KRSLN,Kreslon 480 EC,Insektisida,True,False,,,22500.0
+KRESNATOP,Kresnatop 500 SC,Herbisida,True,False,,,95000.0
+MARSHAL25,Marshal 25 DS,Insektisida,True,False,,,8000.0
+MARTREX500,Mar-trex 500 EC,Insektisida,True,False,,,9500.0
+MTDR,Matador 25 EC,Insektisida,True,False,,,22000.0
+MAXXIGROB500,Maxxigro B,Nutrisi dan ZPT,True,False,,,31000.0
+MAXXIGROD500,Maxxigro D,Nutrisi dan ZPT,True,False,,,26000.0
+MEGAZEB,Megazeb 80 WP,Fungisida,True,False,,,45000.0
+MTSLNDO,Metsulindo Plus 80WP,Herbisida,True,False,,,10000.0
+MKP1,MKP Pak Tani,Pupuk,True,False,,,56500.0
+MOLASE,Molase,Nutrisi dan ZPT,True,False,,,5900.0
+NTVK,Nativo 75 WG,Fungisida,True,False,,,17500.0
+NRDX,Nordox 56 WP,Fungisida,True,False,,,26000.0
+NUGRASS,Nugrass 69 EC,Herbisida,True,False,,,38000.0
+PTRGNL,Petrogeol 800L,Insektisida,True,False,,,5500.0
+POCMF1L,POC Mitra Flora,Nutrisi dan ZPT,True,False,,,26500.0
+PLYBG15,Polybag Tanaman 15x15,Perlengkapan,True,False,,,14500.0
+PLYBG20,Polybag Tanaman 20x20,Perlengkapan,True,False,,,14500.0
+PLYBG25,Polybag Tanaman 25x25,Perlengkapan,True,False,,,14500.0
+PLYBG30,Polybag Tanaman 30x30,Perlengkapan,True,False,,,14500.0
+PLYBG35,Polybag Tanaman 35x35,Perlengkapan,True,False,,,14500.0
+PLYBG40,Polybag Tanaman 40x40,Perlengkapan,True,False,,,14500.0
+PLYBG45,Polybag Tanaman 45x45,Perlengkapan,True,False,,,14500.0
+PLYBG50,Polybag Tanaman 50x50,Perlengkapan,True,False,,,14500.0
+RADOCKCL,Radoc 500 EC,Insektisida,True,False,,,9000.0
+RGNTB,Regent 50 EC,Insektisida,True,False,,,43000.0
+RGNT,Regent 50 EC,Insektisida,True,False,,,23500.0
+RDPB,Roundup 486 SL,Herbisida,True,False,,,80000.0
+RDPK,Roundup 486 SL,Herbisida,True,False,,,23000.0
+RDSTR100,Rudstar 250 EC,Herbisida,True,False,,,30000.0
+RMPS100,Rumpas 120 EW,Herbisida,True,False,,,45500.0
+SCR80,Score 250 EC,Fungisida,True,False,,,54000.0
+SPONTAN,Spontan 400 SL,Insektisida,True,False,,,51000.0
+STRBN100,Starban 585 EC,Insektisida,True,False,,,21500.0
+SPRFS100,Superfos 550 EC,Insektisida,True,False,,,16500.0
+TAMACRON,Tamacron 500 EC,Insektisida,True,False,,,80000.0
+TPSN,Topsin 500 EC,Fungisida,True,False,,,16000.0
+TRICHO500,Tricho-Bact,Fungisida,True,False,,,27000.0
+TROBOS100,Trobos 200 SL,Nutrisi dan ZPT,True,False,,,15000.0
+UREA,Urea Curah,Pupuk,True,False,UREA50KG,0.5,7000.0
+WAUX,Wauxin,Insektisida,True,False,,,4000.0
+ZNSO4,Zinkko Pupuk Mikro,Pupuk,True,False,,,12500.0
+UREA50KG,Pupuk Urea Petro (karung 50 kg),Pupuk,False,False,,,
+KCL50KG,Pupuk KCL Mahkota (karung 50 kg),Pupuk,False,False,,,
+DLMT50KG,Kapur Pertanian Kebomas (karung 50 kg),Pupuk,False,False,,,
+FRTPHS50KG,Fertiphos Pak Tani (karung 50 kg),Pupuk,False,False,,,
