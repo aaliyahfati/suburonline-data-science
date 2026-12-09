@@ -83,7 +83,7 @@ def layout():
                     dcc.Dropdown(id="sa-akhir", options=pilihan_bulan(), value=str(d.BULAN_LENGKAP), clearable=False,
                                  searchable=False, className="pilih-bulan"),
                 ]),
-                html.Button("Unduh Excel", id="sa-export", className="tombol"),
+                html.Button("Export Excel", id="sa-export", className="tombol"),
                 dcc.Download(id="sa-unduh"),
             ]),
         ]),

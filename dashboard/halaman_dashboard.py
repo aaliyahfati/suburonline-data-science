@@ -203,6 +203,10 @@ def kartu_pesanan():
                  [deret_ubin, dash_table.DataTable(
                      data=tampil.to_dict("records"), columns=[{"name": c, "id": c} for c in tampil.columns],
                      page_size=10, **GAYA_TABEL,
+                    style_cell_conditional=[
+                         {"if": {"column_id": "Produk"}, "minWidth": "150px"},
+                         {"if": {"column_id": "Catatan"}, "minWidth": "220px"},
+                     ],
                      style_data_conditional=[
                          {"if": {"column_id": "Produk"}, "fontWeight": "600"},
                          {"if": {"column_id": "SKU"}, "color": WARNA_REDUP, "fontSize": "12px"},

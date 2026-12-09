@@ -239,9 +239,10 @@ def panel_utama(judul, nilai, kalimat, info, grafik):
 
 GAYA_TABEL = dict(
     style_as_list_view=True,
+    style_table={"overflowX": "auto"},
     style_header={"backgroundColor": "white", "color": WARNA_REDUP, "fontWeight": "500", "fontSize": "12px",
                   "border": "none", "borderBottom": f"1px solid {WARNA_GRID}", "padding": "10px 10px"},
     style_cell={"fontFamily": FONT, "fontSize": "13px", "padding": "11px 10px", "color": WARNA_TEKS,
                 "border": "none", "borderBottom": "1px solid #f0f1ec", "textAlign": "left",
-                "whiteSpace": "normal", "height": "auto"},
+                "whiteSpace": "normal", "height": "auto", "minWidth": "80px"},
 )

@@ -229,7 +229,7 @@ body {
 .kosong { color: var(--redup); padding: 24px 0; text-align: center; }
 .dash-table-container .previous-next-container { font-size: 12.5px; }
 .dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner tr:hover td { background: var(--lembut) !important; }
-.kaki { color: var(--redup); font-size: 12px; padding: 48px 0 32px; }
+.kaki { color: var(--redup); font-size: 12px; padding: 48px 0 32px; text-align: center; }
 
 /* ---------- layar sedang dan kecil ---------- */
 @media (max-width: 1080px) {
@@ -251,7 +251,13 @@ body {
   .blok { padding: 20px 18px; }
   .donat-samping, .margin-kanal { grid-template-columns: minmax(0, 1fr); }
   .donat-samping .donat { width: 176px; margin: 0 auto; }
-  .ubin-3 { grid-template-columns: minmax(0, 1fr); }
+  .ubin-3 { gap: 6px; }
+  .ubin { padding: 10px 12px; }
+  .ubin-judul { font-size: 11.5px; line-height: 1.35; }
+  .ubin-nilai { font-size: 19px; }
+  .tabel { display: block; overflow-x: auto; }
+  .blok-kepala { flex-wrap: wrap; }
+  .blok-kanan { width: 100%; }
   .kotak-cari { width: 100%; }
   .hero-grafik .xtick { display: none; }      /* label bulan terlalu rapat di layar HP; angka tetap muncul saat disentuh */
 }
@@ -295,4 +301,37 @@ body {
 .kotak-cari input { border: none !important; outline: none !important; background: transparent; font-family: inherit; font-size: 13px; color: var(--tinta); width: 100%; }
 .dash-dropdown:focus, .dash-dropdown:focus-visible, .dash-dropdown[aria-expanded="true"] {
   outline: none !important; border-color: var(--daun) !important; box-shadow: 0 0 0 3px rgba(36, 86, 58, 0.12) !important;
+}
+
+/* ---------- jarak tabel dengan pagination dan catatan ---------- */
+.dash-table-container .previous-next-container { margin-top: 14px; }
+.dash-table-container + .catatan-kecil { margin-top: 20px; }
+
+/* ---------- tata letak bar atas dan kontrol di layar HP ---------- */
+@media (max-width: 680px) {
+  .bar-atas { flex-direction: column; align-items: stretch; gap: 10px; padding: 18px 0 0; }
+  .status-data { order: 2; gap: 8px; font-size: 12px; }
+  .status-dummy { font-size: 11px; font-weight: 600; color: var(--turun); background: #f8e9e5; padding: 2px 8px; border-radius: 999px; }
+  .nav { order: 3; gap: 0; margin-top: 4px; }
+  .nav .tautan { flex: 1; text-align: center; white-space: nowrap; padding: 8px 0 10px; }
+
+  .isi { padding-top: 28px; }
+  .kepala-halaman { flex-direction: column; align-items: stretch; gap: 16px; }
+  .kontrol { flex-direction: column; align-items: stretch; gap: 10px; }
+  .kontrol .tombol { align-self: flex-start; }
+  .kontrol-periode { width: 100%; }
+  .kontrol-periode .dash-dropdown-wrapper { flex: 1; min-width: 0; }
+  .kontrol-periode .pilih-bulan { width: 100%; }
+
+  .blok-kanan { display: flex; justify-content: flex-end; }
+  .dua-toggle { width: 100%; justify-content: space-between; }
+  .tumbuh-kanal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 20px; font-size: 12.5px; }
+  .tumbuh-item { display: grid; grid-template-columns: 9px minmax(0, 1fr) auto; column-gap: 7px; white-space: nowrap; }
+
+  .pilihan-kategori { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 0 18px 2px; }
+  .pilihan-kategori::-webkit-scrollbar { display: none; }
+  .pilihan-kategori label { flex: none; white-space: nowrap; border: 1px solid var(--garis); border-radius: 999px; padding: 6px 12px; }
+  .pilihan-kategori label:has(input:checked) { border-color: var(--daun); }
+
+  .dash-table-container .previous-next-container { float: none; display: flex; justify-content: center; margin: 16px 0 4px; }
 }
