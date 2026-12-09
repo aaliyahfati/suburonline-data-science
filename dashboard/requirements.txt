@@ -1,5 +1,5 @@
 # Library untuk dashboard (Python 3.12)
-dash==4.5.2d
+dash==4.5.2
 plotly==7.2.0
 pandas==3.1.2
 numpy==2.5.5
