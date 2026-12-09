@@ -1,6 +1,6 @@
 # Kamus Data
 
-Kamus ini menjelaskan setiap tabel di `data/processed/`, hasil notebook `01_data_wrangling` sampai `04_evaluation`. Seluruh data adalah data dummy untuk toko pertanian multikanal, periode **1 Nov 2023 sampai 31 Okt 2026**.
+Kamus ini menjelaskan setiap tabel di `data/processed/`, hasil notebook `01_data_wrangling`, `02_eda`, dan `03_modeling_evaluation`. Seluruh data adalah data dummy untuk toko pertanian multikanal, periode **1 Nov 2023 sampai 31 Okt 2026**.
 
 ## Aturan umum
 
@@ -31,8 +31,8 @@ Kamus ini menjelaskan setiap tabel di `data/processed/`, hasil notebook `01_data
 | Harga dan marketplace | `product_price_history` | Harga jual dan harga beli per SKU per bulan | 8.349 |
 | | `marketplace_metrics` | Impresi, klik, pesanan, dan rating listing marketplace | 4.130 |
 | Hasil EDA dan model | `reorder_settings` | Aturan stok per SKU (EDA Q4–Q5) | 190 |
-| | `forecasts` | Prediksi penjualan Nov 2026 sampai Jan 2027 (Q7) | 558 |
-| | `model_runs` | Hasil evaluasi setiap model (Q9) | 2 |
+| | `forecasts` | Prediksi penjualan Nov 2026 | 186 |
+| | `model_runs` | Hasil evaluasi setiap model (Q9) | 4 |
 | | `rencana_pesanan` | Jumlah pesanan per SKU per 31 Okt 2026 (Q8) | 18 |
 | Status dan kualitas data | `data_status` | Batas data lengkap per kanal | 6 |
 | | `product_mapping` | Cara setiap teks produk di data mentah dipetakan ke SKU | 2.274 |
@@ -271,49 +271,51 @@ Hasil `02_eda` (Q4–Q5). Satu baris per SKU, dihitung dari 90 hari terakhir.
 | `periode_dasar` | teks | Periode 90 hari yang dipakai | `2026-08-03 s.d. 2026-10-31` |
 
 ### `forecasts`
-Hasil `04_evaluation` (Q7). Prediksi dari model aktif di `model_runs`.
+Hasil `03_modeling_evaluation` (Q7). Prediksi satu bulan ke depan dari model aktif di `model_runs`.
 
 | Kolom | Tipe | Arti | Contoh |
 |---|---|---|---|
-| `run_id` | teks | Merujuk ke `model_runs` | `RF-202610` |
+| `run_id` | teks | Merujuk ke `model_runs` | `XGB-202610` |
 | `sku` | teks | SKU (186 SKU dijual) | `ABACEL` |
 | `kanal` | teks | Selalu kosong: prediksi untuk total semua kanal | |
 | `periode` | tanggal | Tanggal 1 bulan yang diprediksi | `2026-11-01` |
 | `granularitas` | teks | Selalu `bulanan` | `bulanan` |
-| `qty_prediksi` | angka | Perkiraan unit terjual pada bulan itu | `33.27` |
-| `qty_bawah`, `qty_atas` | angka | Rentang perkiraan dari sebaran kesalahan di data uji (sekitar 80% penjualan aktual masuk rentang) | `19.55`, `43.99` |
+| `qty_prediksi` | angka | Perkiraan unit terjual pada bulan itu | `30.48` |
+| `qty_bawah`, `qty_atas` | angka | Rentang perkiraan dari sebaran kesalahan di data uji (sekitar 80% penjualan aktual masuk rentang) | `21.58`, `46.76` |
 
-SKU ANTILA500, ISADORA400, dan PAKETAG (tidak pernah terjual) diberi 0; PLYBG30 (baru terjual sejak Jun 2026) diberi rata-rata penjualannya. Keempatnya perlu dibaca sebagai "data tidak cukup".
+Satu baris per SKU dijual. SKU ANTILA500, ISADORA400, dan PAKETAG belum pernah terjual, jadi diberi 0 dengan rentang 0 dan perlu dibaca sebagai "data tidak cukup".
 
 ### `model_runs`
-Hasil `04_evaluation` (Q9). Satu baris per model yang dinilai.
+Hasil `03_modeling_evaluation` (Q9). Satu baris per model yang dinilai: baseline rata-rata 3 bulan, Random Forest, XGBoost, CatBoost, dan N-HiTS jika berkas prediksinya tersedia.
 
 | Kolom | Tipe | Arti | Contoh |
 |---|---|---|---|
-| `run_id` | teks | ID model, kunci utama | `RF-202610` |
-| `nama_model` | teks | Nama model | `Random Forest` |
+| `run_id` | teks | ID model, kunci utama | `XGB-202610` |
+| `nama_model` | teks | Nama model | `XGBoost` |
 | `train_mulai`, `train_selesai` | tanggal | Rentang data latih model yang dipakai untuk prediksi | `2023-11-01`, `2026-10-31` |
-| `test_mulai`, `test_selesai` | tanggal | Rentang data uji | `2026-05-01`, `2026-10-31` |
-| `wape` | angka | Weighted Absolute Percentage Error di data uji (metrik utama, makin kecil makin baik) | `0.3186` |
-| `mae` | angka | Rata-rata selisih mutlak dalam unit | `5.8827` |
-| `rmse` | angka | Akar rata-rata kuadrat selisih dalam unit | `12.4031` |
+| `test_mulai`, `test_selesai` | tanggal | Rentang data uji; setiap bulan diprediksi dari data sampai bulan sebelumnya | `2026-08-01`, `2026-10-31` |
+| `wape` | angka | Weighted Absolute Percentage Error di data uji (metrik utama, makin kecil makin baik) | `0.2591` |
+| `mae` | angka | Rata-rata selisih mutlak dalam unit | `5.1787` |
+| `rmse` | angka | Akar rata-rata kuadrat selisih dalam unit | `10.4074` |
 | `aktif` | boolean | `True` untuk model yang dipakai di `forecasts` | `True` |
 
 ### `rencana_pesanan`
-Hasil `04_evaluation` (Q8). Satu baris per SKU yang perlu dipesan ulang per 31 Okt 2026.
+Hasil `03_modeling_evaluation` (Q8). Satu baris per SKU yang perlu dipesan ulang per 31 Okt 2026.
 
 | Kolom | Tipe | Arti | Contoh |
 |---|---|---|---|
 | `sku`, `nama` | teks | Identitas SKU | `FRTPHS50KG` |
 | `supplier_utama` | teks | Supplier tujuan pesanan | `SUP-01` |
 | `lead_time_hari`, `lead_time_asumsi` | angka, boolean | Sama dengan di `reorder_settings` | `3`, `False` |
-| `permintaan_harian` | angka | Prediksi Nov 2026 ÷ 30, termasuk pemakaian untuk paket dan pemecahan | `1.42` |
-| `kebutuhan` | angka | Permintaan harian × (lead time + 30) + stok pengaman | `96.7` |
+| `permintaan_harian` | angka | Prediksi Nov 2026 ÷ 30, termasuk pemakaian untuk paket dan pemecahan | `1.24` |
+| `kebutuhan` | angka | Permintaan harian × (lead time + 30) + stok pengaman | `90.9` |
 | `stok_31okt` | angka | Stok sistem per 31 Okt 2026 | `50` |
 | `jumlah_pesan` | angka | Kekurangan, dibulatkan ke atas ke kelipatan `isi_per_pembelian` | `50` |
 | `satuan` | teks | `unit` atau `kg` | `kg` |
 | `jumlah_karung` | angka | Jumlah karung, khusus induk 50 kg | `1` |
 | `catatan` | teks | Diisi jika stok sistem negatif dan perlu dicek fisik | `stok sistem negatif, cek stok fisik dulu` |
+
+`forecasts`, `model_runs`, dan `rencana_pesanan` di folder ini berasal dari model yang dipilih dengan satu periode validasi (sama dengan N-HiTS). Versi dari model yang dipilih dengan time series cross validation dibuat oleh `notebooks/eksplorasi/modeling_cross_validation.ipynb` di `data/interim/` dengan akhiran `_cv` (formatnya sama), dan dipakai oleh dashboard TakarTani.
 
 ---
 

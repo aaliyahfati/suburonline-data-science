@@ -1,6 +1,6 @@
 # Pengelolaan Persediaan dan Pemantauan Penjualan Bulanan pada Toko Pertanian Multikanal
 
-Bagian **Data Science** dari proyek capstone Studi Independen Asah by Dicoding. Repositori ini berisi proses pembersihan data (data wrangling) penjualan dan stok sebuah toko pertanian yang menjual lewat toko fisik, Shopee, Tokopedia, dan TikTok Shop. Hasilnya adalah tabel bersih yang dipakai untuk analisis, peramalan penjualan, dan sistem pemantauan stok.
+Bagian **Data Science** dari proyek capstone Studi Independen Asah by Dicoding. Repositori ini berisi proses pembersihan data (data wrangling) penjualan dan stok sebuah toko pertanian yang menjual lewat toko fisik, Shopee, Tokopedia, dan TikTok Shop. Hasilnya adalah tabel bersih yang dipakai untuk analisis, peramalan penjualan, dan sistem pemantauan stok. Repositori ini juga berisi EDA, modeling prediksi penjualan satu bulan ke depan, dan dashboard TakarTani.
 
 > **Semua data dalam repositori ini adalah data dummy.** Nama produk, harga, nomor pesanan, dan transaksi dibuat untuk keperluan pembelajaran. Data ini bukan data transaksi nyata dari toko mana pun, dan tidak berisi data pribadi.
 
@@ -23,15 +23,16 @@ Bagian **Data Science** dari proyek capstone Studi Independen Asah by Dicoding. 
 suburonline-data-science/
 ├── data/
 │   ├── raw/          # data mentah, tidak diubah
-│   ├── interim/      # hasil antara (dibuat ulang oleh notebook, tidak di-commit)
+│   ├── interim/      # hasil sementara (dibuat ulang oleh notebook, tidak di-commit)
 │   └── processed/    # tabel bersih untuk dipakai tim
-├── models/           # model Random Forest yang sudah dilatih
 ├── notebooks/
 │   ├── 01_data_wrangling.ipynb
 │   ├── 02_eda.ipynb
-│   ├── 03_modeling.ipynb
-│   └── 04_evaluation.ipynb
-├── DATA_DICTIONARY.md # penjelasan setiap tabel dan kolom di data/processed
+│   ├── 03_modeling_evaluation.ipynb
+│   └── eksplorasi/
+│       └── modeling_cross_validation.ipynb  # satu periode validasi vs time series cross validation
+├── dashboard/        # dashboard TakarTani (Dash), lihat dashboard/README.md
+├── DATA_DICTIONARY.md
 ├── requirements.txt
 └── README.md
 ```
@@ -40,7 +41,7 @@ Penjelasan lengkap setiap kolom di `data/processed/` ada di [`DATA_DICTIONARY.md
 
 ## Cara Menjalankan
 
-1. Pasang Python 3.10 atau lebih baru.
+1. Python 3.12 (versi yang dipakai saat notebook dijalankan).
 2. Pasang pustaka:
    ```
    pip install -r requirements.txt
@@ -48,9 +49,12 @@ Penjelasan lengkap setiap kolom di `data/processed/` ada di [`DATA_DICTIONARY.md
 3. Buka `notebooks/01_data_wrangling.ipynb`, pilih **Restart kernel**, lalu **Run all**.
 4. Hasil tersimpan di `data/interim/` dan `data/processed/`. Notebook membuat kedua folder itu bila belum ada.
 5. Setelah itu jalankan `notebooks/02_eda.ipynb` dengan cara yang sama. Notebook ini membaca tabel di `data/processed/` dan menyimpan `reorder_settings.csv`.
-6. Jalankan `notebooks/03_modeling.ipynb`, lalu `notebooks/04_evaluation.ipynb`. Notebook 04 membaca hasil prediksi yang disimpan notebook 03 di `data/interim/`, jadi urutannya tidak boleh dibalik.
+6. Jalankan `notebooks/03_modeling_evaluation.ipynb` (sekitar 1 menit). Notebook ini membaca `data/processed/` dan menyimpan `model_runs.csv`, `forecasts.csv`, dan `rencana_pesanan.csv` ke folder yang sama.
+7. Untuk dashboard TakarTani, jalankan `notebooks/eksplorasi/modeling_cross_validation.ipynb` (sekitar 3 menit). Hasilnya disimpan ke `data/interim/` dengan akhiran `_cv`, lalu disalin ke dashboard dengan `python dashboard/siapkan_data.py`.
 
-## Isi Notebook
+Notebook 03 dan notebook cross validation hanya membaca `data/processed/` hasil notebook 01 dan 02, dan menulis ke berkas yang berbeda, jadi keduanya bisa dijalankan dalam urutan apa pun tanpa saling menimpa.
+
+## Isi Notebook 01 (Data Wrangling)
 
 | Bagian | Isi |
 |---|---|
@@ -84,9 +88,9 @@ Penjelasan lengkap setiap kolom di `data/processed/` ada di [`DATA_DICTIONARY.md
 | `duplikat_per_berkas` | Jumlah duplikat yang dibuang per berkas |
 | `data_status` | Batas data lengkap per kanal (`data_complete_until`) |
 | `reorder_settings` | Aturan stok per SKU dari `02_eda`: rata-rata penjualan harian 90 hari, lead time, stok pengaman, titik pesan ulang, dan batas memecah |
-| `model_runs` | Satu baris per model yang dinilai di data uji (WAPE, MAE, RMSE) dan penanda model aktif, dari `04_evaluation` |
-| `forecasts` | Prediksi unit terjual per SKU untuk Nov 2026 sampai Jan 2027 beserta rentangnya, dari `04_evaluation` |
-| `rencana_pesanan` | Jumlah pesanan per SKU yang perlu dipesan ulang per 31 Okt 2026, dari `04_evaluation` |
+| `model_runs` | Satu baris per model yang dinilai di data uji (WAPE, MAE, RMSE) dan penanda model aktif, dari `03_modeling_evaluation` |
+| `forecasts` | Prediksi unit terjual per SKU untuk Nov 2026 beserta rentangnya, dari `03_modeling_evaluation` |
+| `rencana_pesanan` | Jumlah pesanan per SKU yang perlu dipesan ulang per 31 Okt 2026, dari `03_modeling_evaluation` |
 
 Catatan untuk pemakai data:
 
@@ -104,8 +108,22 @@ Catatan untuk pemakai data:
 
 ## Modeling dan Evaluasi
 
-- `03_modeling`: menyusun tabel penjualan bulanan per SKU (semua kanal digabung), membuat fitur dari titik asal, memilih pengaturan Random Forest Regressor dengan time series cross validation, lalu membuat prediksi data uji dan prediksi Nov 2026 sampai Jan 2027.
-- `04_evaluation`: membandingkan Random Forest dan baseline rata-rata 3 bulan (serta N-HiTS bila berkas prediksinya tersedia di `data/interim/prediksi_uji_nhits.csv`) pada data uji Mei sampai Oktober 2026 dengan WAPE, MAE, dan RMSE, lalu menyusun `forecasts` dan `rencana_pesanan`.
+Pemesanan ulang di toko ini dilakukan saat stok menipis, dengan lead time supplier 3–7 hari, jadi prediksi dibuat untuk **1 bulan ke depan** per SKU (semua kanal digabung). Pembagian data sama dengan model N-HiTS: validasi Mei–Jul 2026 dan uji Agu–Okt 2026, dengan setiap bulan diprediksi dari data sampai bulan sebelumnya.
+
+- `03_modeling_evaluation`: feature engineering, lalu empat tahap yang sama untuk Random Forest, XGBoost, dan CatBoost (memilih fitur, memilih pengaturan, mengecek ulang fitur, mengecek SKU jarang), dibandingkan dengan baseline rata-rata 3 bulan. Model dipilih dengan satu periode validasi, lalu dinilai sekali di data uji (Q9), memprediksi Nov 2026 (Q7), dan menghitung jumlah pesanan (Q8). N-HiTS ikut dinilai jika `data/interim/prediksi_uji_nhits_1bulan.csv` dan `data/interim/prediksi_bulan_depan_nhits.csv` tersedia.
+- `eksplorasi/modeling_cross_validation`: menyusun ulang ketiga model dengan time series cross validation empat lipatan (Agu 2025–Jul 2026) dan membandingkannya dengan satu periode validasi. Hasilnya dipakai dashboard TakarTani.
+
+| | Satu periode validasi (`03_modeling_evaluation`) | Cross validation (`eksplorasi/`) |
+|---|---|---|
+| Model terpilih | XGBoost | CatBoost |
+| WAPE data uji Agu–Okt 2026 | 0,259 (baseline 0,269) | 0,258 (baseline 0,269) |
+| Bias data uji | −7,4% (terlalu rendah) | +2,5% |
+| Prediksi Nov 2026 | 3.585 unit | 4.281 unit |
+| Rencana pesanan | 18 SKU, 350 unit di luar karung induk | 18 SKU, 400 unit di luar karung induk |
+
+## Dashboard TakarTani
+
+Folder `dashboard/` berisi dashboard Dash untuk pengajuan HKI. Dashboard ini berbeda dengan dashboard di aplikasi SuburOnline dan memakai hasil notebook cross validation. Cara menjalankan dan deploy ada di [`dashboard/README.md`](dashboard/README.md).
 
 ## Tim
 
