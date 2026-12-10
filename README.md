@@ -30,7 +30,8 @@ suburonline-data-science/
 │   ├── 02_eda.ipynb
 │   ├── 03_modeling_evaluation.ipynb
 │   └── eksplorasi/
-│       └── modeling_cross_validation.ipynb  # satu periode validasi vs time series cross validation
+│       ├── modeling_cross_validation.ipynb  # satu periode validasi vs time series cross validation
+│       └── pencarian_produk_tfidf.ipynb     # pencarian produk dengan TF-IDF dan evaluasinya
 ├── dashboard/        # dashboard TakarTani (Dash), lihat dashboard/README.md
 ├── DATA_DICTIONARY.md
 ├── requirements.txt
@@ -120,6 +121,10 @@ Pemesanan ulang di toko ini dilakukan saat stok menipis, dengan lead time suppli
 | Bias data uji | −6,7% (terlalu rendah) | +2,5% |
 | Prediksi Nov 2026 | 3.587 unit | 4.281 unit |
 | Rencana pesanan | 18 SKU, 350 unit di luar karung induk | 18 SKU, 400 unit di luar karung induk |
+
+## Pencarian Produk
+
+`eksplorasi/pencarian_produk_tfidf` membangun pencarian produk untuk dashboard: setiap produk diindeks dari nama dan kode SKU, dibobot dengan TF-IDF potongan karakter, lalu diurutkan dengan cosine similarity. Pada 1.142 teks produk dari nota offline, metode ini menemukan produk yang benar di posisi pertama untuk 98,6% kueri (MRR 0,992), dibanding 35,6% dengan pencarian potongan teks biasa.
 
 ## Dashboard TakarTani
 
