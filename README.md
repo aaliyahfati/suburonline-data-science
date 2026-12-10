@@ -1,6 +1,6 @@
 # Pengelolaan Persediaan dan Pemantauan Penjualan Bulanan pada Toko Pertanian Multikanal
 
-Bagian **Data Science** dari proyek capstone Studi Independen Asah by Dicoding. Repositori ini berisi proses pembersihan data (data wrangling) penjualan dan stok sebuah toko pertanian yang menjual lewat toko fisik, Shopee, Tokopedia, dan TikTok Shop. Hasilnya adalah tabel bersih yang dipakai untuk analisis, peramalan penjualan, dan sistem pemantauan stok. Repositori ini juga berisi EDA, modeling prediksi penjualan satu bulan ke depan, dan dashboard TakarTani.
+Bagian **Data Science** dari proyek capstone Studi Independen Asah by Dicoding. Repositori ini berisi proses pembersihan data (data wrangling) penjualan dan stok sebuah toko pertanian yang menjual lewat toko fisik, Shopee, Tokopedia, dan TikTok Shop. Hasilnya adalah tabel bersih yang dipakai untuk analisis, peramalan penjualan, dan sistem pemantauan stok. Repositori ini juga berisi EDA, modeling prediksi penjualan satu bulan ke depan, dan dashboard TakarTani yang dapat dibuka di [takartani.plotly.app](https://takartani.plotly.app/).
 
 > **Semua data dalam repositori ini adalah data dummy.** Nama produk, harga, nomor pesanan, dan transaksi dibuat untuk keperluan pembelajaran. Data ini bukan data transaksi nyata dari toko mana pun, dan tidak berisi data pribadi.
 
@@ -123,7 +123,7 @@ Pemesanan ulang di toko ini dilakukan saat stok menipis, dengan lead time suppli
 
 ## Dashboard TakarTani
 
-Folder `dashboard/` berisi dashboard Dash untuk pengajuan HKI. Dashboard ini berbeda dengan dashboard di aplikasi SuburOnline dan memakai hasil notebook cross validation. Cara menjalankan dan deploy ada di [`dashboard/README.md`](dashboard/README.md).
+Folder `dashboard/` berisi dashboard Dash untuk pengajuan HKI. Dashboard ini berbeda dengan dashboard di aplikasi SuburOnline dan memakai hasil notebook cross validation. Dashboard dapat dibuka di **[takartani.plotly.app](https://takartani.plotly.app/)**. Cara menjalankannya di komputer sendiri ada di [`dashboard/README.md`](dashboard/README.md).
 
 ## Tim
 

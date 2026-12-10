@@ -2,6 +2,8 @@
 
 **Predictive Analytics, Optimized Growth.** Dashboard analitik penjualan dan prediksi stok untuk toko pertanian multikanal, dibuat dengan Dash.
 
+Dashboard dapat dibuka di **[takartani.plotly.app](https://takartani.plotly.app/)**.
+
 ## TakarTani dan dashboard SuburOnline
 
 TakarTani **berbeda** dengan dashboard di aplikasi SuburOnline.
@@ -40,7 +42,7 @@ Dashboard hanya membaca hasil yang sudah jadi. Model tidak dijalankan di server.
 | `komponen.py` | Format angka, kartu, badge, dan gaya grafik |
 | `assets/style.css` | Tampilan (dimuat otomatis oleh Dash) |
 | `siapkan_data.py` | Menyalin kolom yang dibutuhkan dari `../data/processed/` dan `../data/interim/*_cv.csv` ke `data/` |
-| `data/` | CSV yang dibaca dashboard (ikut ke GitHub supaya bisa dibaca saat deploy) |
+| `data/` | CSV yang dibaca dashboard |
 | `requirements.txt` | Library yang dibutuhkan |
 
 ## Menjalankan di laptop
@@ -65,23 +67,3 @@ python siapkan_data.py
 ```
 
 Skrip ini hanya menyalin kolom yang dibutuhkan. Data mentah dan data olahan lengkap tidak ikut. Folder `data/interim/` tidak ikut ke GitHub, jadi `siapkan_data.py` dijalankan di laptop setelah notebook cross validation dijalankan.
-
-## Deploy ke Render
-
-1. Push repo ke GitHub, termasuk folder `dashboard/data/`.
-2. Di [render.com](https://render.com), pilih **New → Web Service**, lalu hubungkan repo ini.
-3. Isi pengaturan:
-
-   | Pengaturan | Nilai |
-   | --- | --- |
-   | Root Directory | `dashboard` |
-   | Runtime | Python |
-   | Build Command | `pip install -r requirements.txt` |
-   | Start Command | `gunicorn app:server` |
-   | Instance Type | Free |
-
-4. Klik **Create Web Service**. Setelah build selesai, alamatnya berbentuk `https://<nama-service>.onrender.com`.
-
-Versi Python ditetapkan lewat file `.python-version` (3.12). Jika Render memakai versi lain, tambahkan Environment Variable `PYTHON_VERSION` dengan nilai versi 3.12 yang lengkap, misalnya `3.12.8`.
-
-Catatan paket gratis Render: layanan dimatikan setelah 15 menit tanpa pengunjung dan butuh sekitar satu menit untuk menyala lagi. Buka alamatnya sebentar sebelum demo.
