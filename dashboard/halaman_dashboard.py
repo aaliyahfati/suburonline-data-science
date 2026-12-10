@@ -5,6 +5,7 @@ import pandas as pd
 from dash import Input, Output, callback, dash_table, dcc, html
 
 import hitung
+import pencarian
 import sumber_data
 from halaman_sales import label_bulan, label_rentang
 from komponen import (GAYA_TABEL, WARNA_DAUN, WARNA_REDAM, WARNA_REDUP, WARNA_SOROT, angka, bagian,
@@ -218,9 +219,13 @@ def kartu_pesanan():
 @callback(Output("db-prediksi", "children"), Input("db-cari", "value"))
 def tampil_prediksi(cari):
     tabel, bulan = tabel_prediksi()
-    if cari:
-        cocok = tabel["nama"].str.contains(cari, case=False, regex=False) | tabel["sku"].str.contains(cari, case=False, regex=False)
-        tabel = tabel[cocok]
+    ket_cari = None
+    if cari and cari.strip():
+        skor = pencarian.cari(cari)
+        tabel = tabel[tabel["sku"].isin(skor.index)]
+        tabel = tabel.assign(skor=tabel["sku"].map(skor)).sort_values("skor", ascending=False, kind="stable")
+        ket_cari = (f"Menampilkan {len(tabel)} produk yang cocok dengan \"{cari.strip()}\", diurutkan dari yang paling mirip."
+                    if len(tabel) else f"Tidak ada produk yang cocok dengan \"{cari.strip()}\". Coba kata lain atau periksa ejaannya.")
     kolom_bulan = [label_bulan(b) for b in bulan]
     tampil = tabel.rename(columns={"sku": "SKU", "nama": "Produk", "kategori": "Kategori",
                                    "rentang": f"Rentang {kolom_bulan[0]}"})
@@ -228,7 +233,7 @@ def tampil_prediksi(cari):
              + [{"name": k, "id": k, "type": "numeric",
                  "format": {"locale": {"decimal": ",", "group": "."}, "specifier": ",.1f"}} for k in kolom_bulan]
              + [{"name": f"Rentang {kolom_bulan[0]}", "id": f"Rentang {kolom_bulan[0]}"}])
-    return dash_table.DataTable(
+    tabel_dash = dash_table.DataTable(
         data=tampil.to_dict("records"), columns=kolom, page_size=8, sort_action="native", **GAYA_TABEL,
         style_data_conditional=[
             {"if": {"column_id": "Produk"}, "fontWeight": "600"},
@@ -236,3 +241,6 @@ def tampil_prediksi(cari):
             {"if": {"column_id": kolom_bulan[0]}, "fontWeight": "600", "color": WARNA_SOROT},
         ],
     )
+    if ket_cari is None:
+        return tabel_dash
+    return [tabel_dash, html.P(ket_cari, className="catatan-kecil")]

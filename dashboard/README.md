@@ -22,7 +22,7 @@ Dashboard web untuk toko pertanian multikanal (offline, Shopee, Tokopedia, TikTo
 | Halaman | Isi |
 | --- | --- |
 | **Dashboard** (`/`) | Penjualan 12 bulan terakhir dan prediksi bulan depan, ringkasan bulan terakhir (omzet, unit, transaksi, margin), prediksi per produk dan per kategori, kinerja model, rencana pemesanan ke supplier |
-| **Sales Analytics** (`/sales-analytics`) | Filter periode (minimal 3 bulan), 4 KPI dibanding periode sebelumnya, tren omzet atau unit per kanal, proporsi dan margin per kanal dan kategori, performa marketplace, produk yang sering diklik tetapi jarang dibeli, peringkat produk, export Excel |
+| **Sales Analytics** (`/sales-analytics`) | Filter periode (minimal 3 bulan), 4 KPI dibanding periode sebelumnya, tren omzet atau unit per kanal, proporsi dan margin per kanal dan kategori, performa marketplace, produk yang sering diklik tetapi jarang dibeli, peringkat produk dengan pencarian TF-IDF, export Excel |
 
 Semua data adalah **data dummy**. Angka dihitung dengan aturan yang sama dengan notebook di folder `notebooks/`:
 - penjualan, margin, dan marketplace dari `01_data_wrangling.ipynb` dan `02_eda.ipynb` (`data/processed/`);
@@ -38,6 +38,7 @@ Dashboard hanya membaca hasil yang sudah jadi. Model tidak dijalankan di server.
 | `halaman_dashboard.py` | Halaman Dashboard |
 | `halaman_sales.py` | Halaman Sales Analytics dan export Excel |
 | `hitung.py` | Rumus setiap section Sales Analytics |
+| `pencarian.py` | Pencarian produk TF-IDF untuk Prediksi per produk dan Peringkat produk (metode dari `notebooks/eksplorasi/pencarian_produk_tfidf.ipynb`) |
 | `sumber_data.py` | Memuat CSV di `data/` dan menghitung laba per baris penjualan |
 | `komponen.py` | Format angka, kartu, badge, dan gaya grafik |
 | `assets/style.css` | Tampilan (dimuat otomatis oleh Dash) |

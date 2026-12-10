@@ -8,6 +8,7 @@ import plotly.graph_objects as go
 from dash import Input, Output, State, callback, dash_table, dcc, html, no_update
 
 import hitung
+import pencarian
 import sumber_data
 from komponen import (GAYA_TABEL, WARNA_KANAL, WARNA_KATEGORI, WARNA_REDAM, WARNA_REDUP, WARNA_SOROT, angka,
                       bagian, batang_progres, deret_kpi, donat, grafik_hero, jalur, kartu, kosong, legenda,
@@ -344,9 +345,14 @@ def isi_peringkat(m, a, kategori_dipilih, cari):
     tabel = pd.DataFrame(p["produk"])
     if kategori_dipilih and kategori_dipilih != "Semua":
         tabel = tabel[tabel["kategori"] == kategori_dipilih]
-    if cari:
-        cocok = tabel["nama"].str.contains(cari, case=False, regex=False) | tabel["sku"].str.contains(cari, case=False, regex=False)
-        tabel = tabel[cocok]
+    if cari and cari.strip():
+        skor = pencarian.cari(cari)
+        tabel = tabel[tabel["sku"].isin(skor.index)]
+        tabel = tabel.assign(skor=tabel["sku"].map(skor)).sort_values("skor", ascending=False, kind="stable")
+        ket_cari = (f"Menampilkan {len(tabel)} produk yang cocok dengan \"{cari.strip()}\", diurutkan dari yang paling mirip. "
+                    if len(tabel) else f"Tidak ada produk yang cocok dengan \"{cari.strip()}\". Coba kata lain atau periksa ejaannya. ")
+    else:
+        ket_cari = ""
 
     def teks_perubahan(nilai):
         if pd.isna(nilai):
@@ -391,7 +397,7 @@ def isi_peringkat(m, a, kategori_dipilih, cari):
                 {"if": {"column_id": "SKU"}, "color": WARNA_REDUP, "fontSize": "12px"},
             ],
         ),
-        html.P(f"{p['jumlah_sku_terjual']} dari {p['jumlah_sku_dijual']} SKU dijual terjual pada periode ini. "
+        html.P(ket_cari + f"{p['jumlah_sku_terjual']} dari {p['jumlah_sku_dijual']} SKU dijual terjual pada periode ini. "
                "SKU tanpa penjualan ditaruh paling bawah dengan label \"Belum terjual\". " + ket_perubahan,
                className="catatan-kecil"),
     ]
